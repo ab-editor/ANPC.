@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="ANPC — شركة استشارات إدارية وتطوير الأعمال والتسويق في الرياض.">
+<title>ANPC — استشارات إدارية وتطوير الأعمال والتسويق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0E;
+  --surface:#12141A;
+  --surface-2:#171A22;
+  --ink:#F4F5F7;
+  --muted:#9AA0AD;
+  --line:rgba(255,255,255,.09);
+  --gold:#C8A96A;
+  --gold-soft:rgba(200,169,106,.14);
+  --gold-border:rgba(200,169,106,.45);
+  --ok:#34D399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cairo','Plus Jakarta Sans',sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+html[lang="en"] body{font-family:'Plus Jakarta Sans','Cairo',sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(10,11,14,.84);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:70px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+.brand-mark{
+  width:36px;height:36px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--gold-soft);border:1px solid var(--gold-border);
+  color:var(--gold);font-size:15px;font-weight:800;
+}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{
+  padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;
+  color:var(--muted);border-bottom:2px solid transparent;
+  transition:.2s ease;
+}
+nav a:hover,nav a.active{color:var(--ink);border-color:var(--gold)}
+
+.lang-switch{
+  display:inline-flex;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;
+}
+.lang-btn{
+  border:0;background:transparent;color:var(--muted);
+  padding:5px 11px;border-radius:7px;font-size:12px;font-weight:800;
+  cursor:pointer;transition:.2s ease;
+}
+.lang-btn.active{background:var(--gold);color:#0A0B0E}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:14px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  cursor:pointer;transition:.2s ease;
+}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.22)}
+.btn-gold{
+  background:var(--gold);color:#0A0B0E;border-color:var(--gold);
+}
+.btn-gold:hover{filter:brightness(1.06);border-color:var(--gold)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:9px}
+
+/* Hero */
+.hero{padding:76px 0 56px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:center}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-border);
+  margin-bottom:18px;
+}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.2;font-weight:900;margin-bottom:16px}
+.hero p{color:var(--muted);font-size:16px;max-width:60ch;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:34px;padding-top:24px;border-top:1px solid var(--line);
+}
+.stat-num{font-size:26px;font-weight:900;color:var(--gold)}
+.stat-lbl{font-size:13px;color:var(--muted)}
+
+.hero-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:24px;display:flex;flex-direction:column;gap:14px;
+}
+.panel-title{font-size:15px;font-weight:800;color:var(--gold)}
+.panel-item{
+  padding:12px 14px;border-radius:12px;background:var(--surface-2);
+  border:1px solid var(--line);font-size:13.5px;color:var(--ink);
+}
+
+/* Sections */
+section.block{padding:68px 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:32px}
+.sec-head h2{font-size:clamp(24px,3vw,36px);font-weight:800;margin-bottom:8px}
+.sec-head p{color:var(--muted);max-width:62ch}
+
+/* Cards / Accordion */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:22px;transition:.22s ease;
+}
+.card.open{border-color:var(--gold-border);background:var(--surface-2)}
+.card-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  cursor:pointer;
+}
+.card h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.card-desc{font-size:14px;color:var(--muted)}
+.toggle-icon{
+  width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  display:grid;place-items:center;font-weight:800;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--gold);
+}
+.card-body{
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .32s ease,opacity .25s ease,margin-top .25s ease;
+}
+.card.open .card-body{max-height:420px;opacity:1;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.card-body ul{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+.card-body li{
+  padding:8px 12px;border-radius:9px;font-size:13.5px;
+  background:rgba(255,255,255,.02);border:1px solid transparent;
+  cursor:pointer;transition:.15s ease;
+}
+.card-body li:hover{border-color:var(--line)}
+.card-body li.selected{
+  background:var(--gold-soft);border-color:var(--gold-border);color:var(--ink);font-weight:700;
+}
+
+/* Contact / Form */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
+.info-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:24px;display:grid;gap:16px;
+}
+.info-row span{display:block;font-size:12px;color:var(--muted)}
+.info-row strong{font-size:15px}
+
+form{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:24px;display:grid;gap:14px;
+}
+.field{display:grid;gap:6px}
+label{font-size:13px;font-weight:700;color:var(--muted)}
+input,select,textarea{
+  width:100%;padding:11px 14px;border-radius:11px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
+  font-size:14px;outline:none;transition:.2s ease;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:96px;resize:vertical}
+.form-msg{font-size:13px;min-height:20px;color:var(--ok)}
+.form-msg.err{color:#F87171}
+
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .hero-grid,.contact-grid{grid-template-columns:1fr}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">A</span>
+      <span>ANPC</span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <a href="#top" data-i="nav_home">الرئيسية</a>
+      <a href="#services" data-i="nav_services">الخدمات</a>
+      <a href="#contact" data-i="nav_contact">تواصل معنا</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:10px">
+      <button type="button" class="btn btn-sm dl" data-i="dl_pdf">تحميل التعريف (PDF)</button>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag" data-i="hero_tag">الرياض • استشارات ونمو الأعمال</div>
+        <h1 data-i="hero_title">حلول استشارية وتسويقية تبني نمواً مستداماً</h1>
+        <p data-i="hero_sub">نساعد المنشآت على تطوير هياكلها الإدارية، تحسين الكفاءة التشغيلية، وإطلاق حملات تسويقية واضحة الأثر وقابلة للقياس.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold" data-i="hero_cta">اطلب استشارة الآن</a>
+          <a href="#services" class="btn" data-i="hero_sec_cta">استكشف الخدمات</a>
+          <button type="button" class="btn dl" data-i="dl_pdf_short">ملف PDF</button>
+        </div>
+
+        <div class="stats">
+          <div>
+            <div class="stat-num" data-i="stat1_num">+5</div>
+            <div class="stat-lbl" data-i="stat1_lbl">سنوات خبرة عملية</div>
+          </div>
+          <div>
+            <div class="stat-num" data-i="stat2_num">+25</div>
+            <div class="stat-lbl" data-i="stat2_lbl">مشروع ومبادرة</div>
+          </div>
+          <div>
+            <div class="stat-num" data-i="stat3_num">100%</div>
+            <div class="stat-lbl" data-i="stat3_lbl">متابعة وتخصيص</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="panel-title" data-i="panel_title">كيف نبدأ معك؟</div>
+        <div class="panel-item" data-i="panel_1">1. تشخيص سريع للوضع الحالي وتحديد الفجوات.</div>
+        <div class="panel-item" data-i="panel_2">2. صياغة خطة عمل واضحة بمؤشرات أداء محددة.</div>
+        <div class="panel-item" data-i="panel_3">3. دعم التنفيذ والمتابعة عبر قنوات مباشرة.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i="srv_title">الخدمات الاستشارية والتخصصية</h2>
+        <p data-i="srv_sub">اضغط على أي بطاقة لعرض التفاصيل، ثم اختر الخدمة المناسبة لنقلها مباشرة إلى نموذج الطلب.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card open">
+          <div class="card-top">
+            <div>
+              <h3 data-i="c1_title">الاستشارات الإدارية وتطوير الأعمال</h3>
+              <p class="card-desc" data-i="c1_desc">بناء الهياكل التنظيمية، السياسات التشغيلية، ونماذج التوسع.</p>
+            </div>
+            <span class="toggle-icon">−</span>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li data-i="c1_i1">إعادة هيكلة العمليات والإجراءات</li>
+              <li data-i="c1_i2">دراسة جدوى وتطوير نماذج العمل</li>
+              <li data-i="c1_i3">مؤشرات الأداء والحوكمة الداخلية</li>
+            </ul>
+            <button type="button" class="btn btn-sm btn-gold pick" data-service-ar="الاستشارات الإدارية وتطوير الأعمال" data-service-en="Management & Business Development" data-i="pick_btn">اختيار هذه الخدمة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3 data-i="c2_title">التسويق وبناء الهوية التجارية</h3>
+              <p class="card-desc" data-i="c2_desc">خطط تسويقية متكاملة، تحديد الشرائح، وتعزيز الحضور الرقمي.</p>
+            </div>
+            <span class="toggle-icon">+</span>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li data-i="c2_i1">خطة تسويقية عملية وميزانية مقترحة</li>
+              <li data-i="c2_i2">تحديد الرسائل والتموضع التنافسي</li>
+              <li data-i="c2_i3">تحسين مسار العملاء والتحويل</li>
+            </ul>
+            <button type="button" class="btn btn-sm btn-gold pick" data-service-ar="التسويق وبناء الهوية التجارية" data-service-en="Marketing & Brand Growth" data-i="pick_btn">اختيار هذه الخدمة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3 data-i="c3_title">التحليل المالي وإعداد التقارير</h3>
+              <p class="card-desc" data-i="c3_desc">قراءة الأرقام بدقة، متابعة التدفقات، وبناء لوحات متابعة.</p>
+            </div>
+            <span class="toggle-icon">+</span>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li data-i="c3_i1">نماذج مالية وتوقعات الإيرادات والمصاريف</li>
+              <li data-i="c3_i2">تقارير أداء دورية للإدارة العليا</li>
+              <li data-i="c3_i3">ضبط التكاليف وتحسين الهوامش</li>
+            </ul>
+            <button type="button" class="btn btn-sm btn-gold pick" data-service-ar="التحليل المالي وإعداد التقارير" data-service-en="Financial Analysis & Reporting" data-i="pick_btn">اختيار هذه الخدمة</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i="cnt_title">اطلب استشارة عبر واتساب</h2>
+        <p data-i="cnt_sub">أدخل بياناتك الأساسية وسيتم تجهيز رسالة منظمة وإرسالها مباشرة إلى واتساب.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-box">
+          <div class="info-row">
+            <span data-i="info_loc_lbl">المقر</span>
+            <strong data-i="info_loc_val">الرياض، المملكة العربية السعودية</strong>
+          </div>
+          <div class="info-row">
+            <span data-i="info_wa_lbl">واتساب المباشر</span>
+            <strong dir="ltr">+966 53 374 7369</strong>
+          </div>
+          <div class="info-row">
+            <span data-i="info_hr_lbl">أوقات الاستجابة</span>
+            <strong data-i="info_hr_val">الأحد – الخميس • 9:00 ص – 6:00 م</strong>
+          </div>
+        </div>
+
+        <form id="waForm" novalidate>
+          <div class="field">
+            <label for="name" data-i="lbl_name">الاسم الكامل *</label>
+            <input id="name" name="name" type="text" required placeholder="مثال: عبدالله عمر">
+          </div>
+
+          <div class="field">
+            <label for="phone" data-i="lbl_phone">رقم الجوال *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="05xxxxxxxx">
+          </div>
+
+          <div class="field">
+            <label for="type" data-i="lbl_type">نوع الاستشارة</label>
+            <select id="type" name="type">
+              <option value="الاستشارات الإدارية وتطوير الأعمال" data-i="opt_1">الاستشارات الإدارية وتطوير الأعمال</option>
+              <option value="التسويق وبناء الهوية التجارية" data-i="opt_2">التسويق وبناء الهوية التجارية</option>
+              <option value="التحليل المالي وإعداد التقارير" data-i="opt_3">التحليل المالي وإعداد التقارير</option>
+              <option value="استشارة عامة" data-i="opt_4">استشارة عامة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="notes" data-i="lbl_notes">تفاصيل مختصرة عن المشروع</label>
+            <textarea id="notes" name="notes" placeholder="اكتب نبذة مختصرة عن هدف
